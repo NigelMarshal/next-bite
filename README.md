@@ -1,6 +1,6 @@
 # NextBite
 
-NextBite is a demo POC Next.js app for sharing and discovering home-cooked meals. Built with Next.js 15, React 19 and SQLite, it lets users browse recipes, upload their own and connect with a community of food lovers.
+NextBite is a demo POC Next.js app for sharing and discovering home-cooked meals. Built with Next.js 16, React 19 and SQLite, it lets users browse recipes, upload their own and connect with a community of food lovers.
 
 ## Features
 
@@ -58,7 +58,7 @@ npm start
 
 ## Technologies Used
 
-- [Next.js](https://nextjs.org/) 15  
+- [Next.js](https://nextjs.org/) 16  
 - [React](https://react.dev/) 19  
 - [better-sqlite3](https://github.com/WiseLibs/better-sqlite3)  
 - [slugify](https://github.com/simov/slugify)  
