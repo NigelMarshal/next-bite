@@ -6,20 +6,19 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint"
+    "lint": "eslint ."
   },
   "dependencies": {
     "better-sqlite3": "^12.11.1",
-    "next": "15.5.31",
+    "next": "16.5.3",
     "react": "19.3.1",
     "react-dom": "19.3.1",
     "slugify": "^1.6.9",
     "xss": "^1.0.17"
   },
   "devDependencies": {
-    "@eslint/eslintrc": "^3.3.7",
     "eslint": "^9.39.5",
-    "eslint-config-next": "15.5.31",
+    "eslint-config-next": "16.5.3",
     "typescript": "^5.9.3"
   }
 }
