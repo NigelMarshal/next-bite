@@ -12,12 +12,13 @@ NextBite is a demo POC Next.js app for sharing and discovering home-cooked meals
 
 ## Getting Started
 
+You need Node 22 or newer.
 
 ### Installation
 
 1. Clone the repository  
    ```sh
-   git clone https://github.com/your-username/next-bite.git
+   git clone https://github.com/NigelMarshal/next-bite.git
    cd next-bite
    ```
 
@@ -26,8 +27,9 @@ NextBite is a demo POC Next.js app for sharing and discovering home-cooked meals
    npm install
    ```
 
-3. Initialize the database with sample meals  
+3. The database `meals.db` already holds the sample meals. Only to reset it, delete it and create it again  
    ```sh
+   rm meals.db
    node initdb.js
    ```
 
