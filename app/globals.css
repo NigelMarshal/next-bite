@@ -40,3 +40,15 @@ body {
   font-weight: 500;
   color: #ddd8d8;
 }
+
+.error button {
+  padding: 0.5rem 1rem;
+  border: 0;
+  border-radius: 0.5rem;
+  background: linear-gradient(90deg, #f9572a, #ff9b05);
+  color: #ffffff;
+  font: inherit;
+  font-size: 1.5rem;
+  font-weight: bold;
+  cursor: pointer;
+}
