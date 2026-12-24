@@ -9,6 +9,9 @@ export const metadata = {
   description: "Browse all meals shared by our community",
 };
 
+// Always from the database, not from the moment of the build.
+export const dynamic = "force-dynamic";
+
 async function Meals() {
   const meals = await getMeals();
   return <MealsGrid meals={meals} />;
