@@ -11,7 +11,7 @@ export default function MainHeader({ params }) {
       <MainHeaderBackground />
       <header className={classes.header}>
         <Link className={classes.logo} href="/">
-          <Image src={logoImg} alt="A dish" priority />
+          <Image src={logoImg} alt="A dish" preload />
           NextBite
         </Link>
 
