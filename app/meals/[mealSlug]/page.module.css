@@ -74,6 +74,24 @@
   animation: fade-slide-in-from-bottom 1s ease-out forwards;
 }
 
+@media (max-width: 767px) {
+  .header {
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .image {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 3 / 2;
+  }
+
+  .headerText h1 {
+    font-size: 2.25rem;
+    overflow-wrap: anywhere;
+  }
+}
+
 .loading {
   font-size: 3rem;
   text-align: center;

@@ -73,3 +73,19 @@
   margin: 2rem auto;
   text-align: center;
 }
+
+@media (max-width: 767px) {
+  .header {
+    flex-direction: column;
+  }
+
+  .slideshow {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 8 / 5;
+  }
+
+  .cta {
+    flex-wrap: wrap;
+  }
+}
