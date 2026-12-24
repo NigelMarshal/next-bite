@@ -19,6 +19,20 @@
   transition: all 0.5s ease-in-out;
 }
 
+.slideshow button {
+  position: absolute;
+  right: 0.75rem;
+  bottom: 0.75rem;
+  z-index: 2;
+  padding: 0.25rem 0.75rem;
+  border: 0;
+  border-radius: 0.5rem;
+  background: #282c34;
+  color: #ddd6cb;
+  font: inherit;
+  cursor: pointer;
+}
+
 .slideshow .active {
   z-index: 1;
   opacity: 1;
