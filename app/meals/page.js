@@ -22,7 +22,7 @@ export default function MealsPage() {
     <>
       <header className={classes.header}>
         <h1>
-          Tasty meals, created <span classes={classes.highlight}>by you</span>
+          Tasty meals, created <span className={classes.highlight}>by you</span>
         </h1>
         <p>Choose your favorite meal and enjoy it!</p>
         <p className={classes.cta}>
