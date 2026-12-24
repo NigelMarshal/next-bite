@@ -58,10 +58,12 @@
 
 .summary {
   font-size: 1.5rem;
+  overflow-wrap: anywhere;
 }
 
 .instructions {
   white-space: pre-line;
+  overflow-wrap: anywhere;
   font-size: 1.25rem;
   line-height: 1.5;
   background-color: #8a7f7f;
