@@ -50,3 +50,9 @@ body {
   font-weight: bold;
   cursor: pointer;
 }
+
+@media (max-width: 767px) {
+  .error h1 {
+    font-size: 3rem;
+  }
+}
