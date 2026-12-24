@@ -81,10 +81,15 @@ async function sendMeal(title, photo, fileName) {
   });
 }
 
-async function photoOfMeal(slug) {
+async function assertPhoto(slug, expected) {
   const page = await (await fetch(`${baseUrl}/meals/${slug}`)).text();
-  const [, src] = /url=(%2Fuploads%2F[^&"]+)/.exec(page);
-  return fetch(baseUrl + decodeURIComponent(src));
+  const [, src] = /url=(%2F(?:uploads|images)%2F[^&"]+)/.exec(page);
+  const photo = await fetch(baseUrl + decodeURIComponent(src));
+  assert.equal(photo.status, 200);
+  assert.equal(photo.headers.get("content-type"), "image/jpeg");
+  const bytes = Buffer.from(await photo.arrayBuffer());
+  // Not deepEqual: it takes minutes to describe two different photos.
+  assert.ok(bytes.equals(expected), `${slug} shows another photo`);
 }
 
 const readAsset = (name) => readFile(path.join(appDir, "assets", name));
@@ -97,9 +102,7 @@ test("a shared meal is in the list and shows its own photo", async () => {
   const list = await (await fetch(`${baseUrl}/meals`)).text();
   assert.match(list, /href="\/meals\/test-pizza"/);
 
-  const photo = await photoOfMeal("test-pizza");
-  assert.equal(photo.headers.get("content-type"), "image/jpeg");
-  assert.deepEqual(Buffer.from(await photo.arrayBuffer()), pizza);
+  await assertPhoto("test-pizza", pizza);
 });
 
 test("a second meal with the same title leaves the first one alone", async () => {
@@ -108,10 +111,8 @@ test("a second meal with the same title leaves the first one alone", async () =>
   await sendMeal("Same Title", curry, "photo.jpg");
   await sendMeal("Same Title", salad, "photo.jpg");
 
-  const first = await photoOfMeal("same-title");
-  const second = await photoOfMeal("same-title-2");
-  assert.deepEqual(Buffer.from(await first.arrayBuffer()), curry);
-  assert.deepEqual(Buffer.from(await second.arrayBuffer()), salad);
+  await assertPhoto("same-title", curry);
+  await assertPhoto("same-title-2", salad);
 });
 
 test("a photo above 1 MB is accepted", async () => {
