@@ -38,9 +38,19 @@ export default function ShareMealPage() {
             </p>
             <p>
               <label htmlFor="email">Your email</label>
-              <input type="email" id="email" name="email" required />
+              <input
+                type="email"
+                id="email"
+                name="email"
+                aria-describedby="public-note"
+                required
+              />
             </p>
           </div>
+          <p id="public-note">
+            Your name and email will be public: everyone sees them with your
+            meal.
+          </p>
           <p>
             <label htmlFor="title">Title</label>
             <input type="text" id="title" name="title" required />
