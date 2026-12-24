@@ -23,8 +23,10 @@ const images = [
 
 export default function ImageSlideshow() {
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
+  const [isPaused, setIsPaused] = useState(false);
 
   useEffect(() => {
+    if (isPaused) return;
     const interval = setInterval(() => {
       setCurrentImageIndex((prevIndex) =>
         prevIndex < images.length - 1 ? prevIndex + 1 : 0
@@ -32,7 +34,7 @@ export default function ImageSlideshow() {
     }, 5000);
 
     return () => clearInterval(interval);
-  }, []);
+  }, [isPaused]);
 
   return (
     <div className={classes.slideshow}>
@@ -42,8 +44,12 @@ export default function ImageSlideshow() {
           src={image.image}
           className={index === currentImageIndex ? classes.active : ""}
           alt={image.alt}
+          aria-hidden={index !== currentImageIndex}
         />
       ))}
+      <button type="button" onClick={() => setIsPaused(!isPaused)}>
+        {isPaused ? "Play" : "Pause"}
+      </button>
     </div>
   );
 }

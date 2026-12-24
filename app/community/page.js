@@ -5,6 +5,10 @@ import communityIcon from "@/assets/icons/community.png";
 import eventsIcon from "@/assets/icons/events.png";
 import classes from "./page.module.css";
 
+export const metadata = {
+  title: "Community",
+};
+
 export default function CommunityPage() {
   return (
     <>
@@ -12,7 +16,7 @@ export default function CommunityPage() {
         <h1>
           Brought together by <span className={classes.highlight}>flavor</span>
         </h1>
-        <p>Be part of NextBites — a space where every recipe has a story.</p>
+        <p>Be part of NextBite — a space where every recipe has a story.</p>
       </header>
       <main className={classes.main}>
         <h2>What you&#39;ll enjoy</h2>
@@ -31,7 +35,7 @@ export default function CommunityPage() {
               src={eventsIcon}
               alt="A crowd of people at a cooking event"
             />
-            <p>Join community-driven cooking challenges</p>
+            <p>Share your own meals with a photo</p>
           </li>
         </ul>
       </main>

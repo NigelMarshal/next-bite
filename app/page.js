@@ -11,7 +11,7 @@ export default function Home() {
         </div>
         <div>
           <div className={classes.hero}>
-            <h1>NextBites</h1>
+            <h1>NextBite</h1>
             <p>Hungry? Same.</p>
           </div>
 
@@ -25,26 +25,26 @@ export default function Home() {
         <section className={classes.section}>
           <h2>How it works</h2>
           <p>
-            NextBites is where home cooks and food lovers come together to share
-            their best recipes. Upload your creations, browse meals by others,
-            and save your favorites.
+            NextBite is where home cooks and food lovers come together to share
+            their best recipes. Upload your creations and browse meals by
+            others.
           </p>
           <p>
             Whether you&apos;re into quick snacks or full-course meals,
-            NextBites makes it easy to find, try, and enjoy new dishes every
+            NextBite makes it easy to find, try, and enjoy new dishes every
             day.
           </p>
         </section>
 
         <section className={classes.section}>
-          <h2>Why NextBites?</h2>
+          <h2>Why NextBite?</h2>
           <p>
-            Cooking should feel simple and fun. NextBites focuses on clean
+            Cooking should feel simple and fun. NextBite focuses on clean
             design, useful tips, and a friendly community so you can spend more
             time enjoying your food.
           </p>
           <p>
-            We&apos;re not just another recipe app. NextBites is built for
+            We&apos;re not just another recipe app. NextBite is built for
             everyday cooks who want fresh ideas without the clutter.
           </p>
         </section>

@@ -4,10 +4,19 @@ import ImagePicker from "@/components/meals/image-picker";
 import classes from "./page.module.css";
 import { shareMeal } from "@/lib/actions";
 import MealsFormSubmit from "@/components/meals/meals-form-submit";
-import { useActionState } from "react";
+import { startTransition, useActionState } from "react";
 
 export default function ShareMealPage() {
   const [state, formAction] = useActionState(shareMeal, { message: null });
+
+  // React empties a form after its action. Sent like this, it keeps the text
+  // and the photo when the server refuses them.
+  function handleSubmit(event) {
+    event.preventDefault();
+    const formData = new FormData(event.currentTarget);
+    startTransition(() => formAction(formData));
+  }
+
   return (
     <>
       <header className={classes.header}>
@@ -17,7 +26,11 @@ export default function ShareMealPage() {
         <p>Or any other meal you feel needs sharing!</p>
       </header>
       <main className={classes.main}>
-        <form className={classes.form} action={formAction}>
+        <form
+          className={classes.form}
+          action={formAction}
+          onSubmit={handleSubmit}
+        >
           <div className={classes.row}>
             <p>
               <label htmlFor="name">Your name</label>
@@ -25,9 +38,19 @@ export default function ShareMealPage() {
             </p>
             <p>
               <label htmlFor="email">Your email</label>
-              <input type="email" id="email" name="email" required />
+              <input
+                type="email"
+                id="email"
+                name="email"
+                aria-describedby="public-note"
+                required
+              />
             </p>
           </div>
+          <p id="public-note">
+            Your name and email will be public: everyone sees them with your
+            meal.
+          </p>
           <p>
             <label htmlFor="title">Title</label>
             <input type="text" id="title" name="title" required />
@@ -46,7 +69,11 @@ export default function ShareMealPage() {
             ></textarea>
           </p>
           <ImagePicker label="Your image" name="image" />
-          {state.message && <p className={classes.error}>{state.message}</p>}
+          {state.message && (
+            <p className={classes.error} role="alert">
+              {state.message}
+            </p>
+          )}
           <p className={classes.actions}>
             <MealsFormSubmit />
           </p>

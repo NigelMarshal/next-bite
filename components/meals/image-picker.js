@@ -2,6 +2,7 @@
 import { useRef, useState } from "react";
 import classes from "./image-picker.module.css";
 import Image from "next/image";
+import { MAX_PHOTO_BYTES, MAX_PHOTO_MB } from "@/lib/photo.mjs";
 
 export default function ImagePicker({ label, name }) {
   const [pickedImage, setPickedImage] = useState(null);
@@ -13,6 +14,12 @@ export default function ImagePicker({ label, name }) {
 
   function handleImageChange(event) {
     const file = event.target.files[0];
+    const tooLarge = file?.size > MAX_PHOTO_BYTES;
+    // The browser shows this text and does not send the form.
+    event.target.setCustomValidity(
+      tooLarge ? `The image can be ${MAX_PHOTO_MB} MB at most.` : ""
+    );
+    if (tooLarge) event.target.reportValidity();
     if (!file) {
       setPickedImage(null);
       return;
@@ -39,10 +46,12 @@ export default function ImagePicker({ label, name }) {
           className={classes.input}
           type="file"
           id={name}
-          accept="image/png, image/jpeg"
+          accept="image/png, image/jpeg, image/webp"
           name={name}
           ref={imageInput}
           onChange={handleImageChange}
+          // The button below opens the same dialog.
+          tabIndex={-1}
           required
         />
         <button

@@ -5,8 +5,20 @@
   margin-bottom: 1rem;
 }
 
+/* Not display: none, or the browser cannot show its message here. */
 .picker .input {
-  display: none;
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.picker .input:focus-visible ~ .button {
+  outline: 2px solid #f99f2a;
+  outline-offset: 2px;
 }
 
 .picker .button {

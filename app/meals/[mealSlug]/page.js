@@ -20,13 +20,16 @@ export default async function MealDetails({ params }) {
 
   if (!meal) notFound();
 
-  const instructionsHtml = meal.instructions?.replace(/\n/g, "<br />") ?? "";
-
   return (
     <>
       <header className={classes.header}>
         <div className={classes.image}>
-          <Image src={meal.image} alt={meal.title} fill />
+          <Image
+            src={meal.image}
+            alt={meal.title}
+            fill
+            sizes="(max-width: 767px) 100vw, 30rem"
+          />
         </div>
         <div className={classes.headerText}>
           <h1>{meal.title}</h1>
@@ -37,10 +40,7 @@ export default async function MealDetails({ params }) {
         </div>
       </header>
       <main>
-        <p
-          className={classes.instructions}
-          dangerouslySetInnerHTML={{ __html: instructionsHtml }}
-        />
+        <p className={classes.instructions}>{meal.instructions}</p>
       </main>
     </>
   );
