@@ -61,6 +61,7 @@
 }
 
 .instructions {
+  white-space: pre-line;
   font-size: 1.25rem;
   line-height: 1.5;
   background-color: #6e6464;
