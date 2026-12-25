@@ -53,14 +53,6 @@ npm start
 
 The build downloads the fonts from Google and needs an internet connection.
 
-### Tests
-
-The tests share a meal on the built app, so build it first. They keep their data in a temporary folder.  
-```sh
-npm run build
-npm test
-```
-
 ## Project Structure
 
 - `app/` – Next.js app directory (pages, layouts, styles)  
